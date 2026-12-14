@@ -25,6 +25,9 @@ def main():
         wav.unlink()
     subprocess.run([sys.executable, "-m", "pygbag", "--build", "--title", "Cristalume", str(TEMP)], check=True)
     shutil.copytree(TEMP / "build" / "web", SAIDA)
+    pagina = SAIDA / "index.html"  # sem isto o canvas gera barras de rolagem
+    html = pagina.read_text(encoding="utf-8")
+    pagina.write_text(html.replace("</head>", "<style>html,body{overflow:hidden}</style></head>", 1), encoding="utf-8")
     (SAIDA / ".nojekyll").touch()
 
 
