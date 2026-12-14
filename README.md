@@ -4,12 +4,12 @@
 
 **Um jogo de plataforma 2D fofinho, em pixel art, feito com Python e Pygame.**
 
-[![Jogar agora](https://img.shields.io/badge/▶_JOGAR_AGORA-no_navegador-eb559b?style=for-the-badge)](https://tomasfreitas.github.io/cristalume/)
+[![Jogar agora](https://img.shields.io/badge/▶_JOGAR_AGORA-no_navegador-eb559b?style=for-the-badge)](https://tomasfreitas.github.io/Cristalume/)
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![pygame-ce](https://img.shields.io/badge/pygame--ce-2.5+-7fbf4f)
 
-[![Menu do Cristalume](docs/screenshots/menu.png)](https://tomasfreitas.github.io/cristalume/)
+[![Menu do Cristalume](docs/screenshots/menu.png)](https://tomasfreitas.github.io/Cristalume/)
 
 </div>
 
@@ -21,13 +21,13 @@ Em uma floresta rosa encantada, a **Twiggy** coleta diamantes mágicos, desvia d
 
 ## Como jogar
 
-**No navegador:** abra **[tomasfreitas.github.io/cristalume](https://tomasfreitas.github.io/cristalume/)**, espere carregar e clique na tela para começar. É preciso teclado.
+**No navegador:** abra **[tomasfreitas.github.io/Cristalume](https://tomasfreitas.github.io/Cristalume/)**, espere carregar e clique na tela para começar. É preciso teclado.
 
 **No computador** (Python 3.10+):
 
 ```sh
-git clone https://github.com/TomasFreitas/cristalume.git
-cd cristalume
+git clone https://github.com/TomasFreitas/Cristalume.git
+cd Cristalume
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 # source .venv/bin/activate     # Linux e macOS
