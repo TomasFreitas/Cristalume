@@ -143,6 +143,21 @@ class Jogador(pygame.sprite.Sprite):
                 self.rect.top = bloco.rect.bottom
             self.vel.y = 0
             self.pos.y = self.rect.y
+        if not colisoes and self.vel.y >= 0:
+            self._manter_no_chao()
+
+    def _manter_no_chao(self):
+        """Com muitos quadros por segundo a gravidade anda menos de 1 px por quadro e não
+        chega a tocar o bloco. Sem esta checagem a animação alterna entre parada e queda."""
+        for bloco in self.solidos:
+            if (0 <= bloco.rect.top - self.rect.bottom <= 1
+                    and bloco.rect.left <= self.rect.centerx <= bloco.rect.right
+                    and not (bloco.unilateral and self.ignora_unilateral > 0)):
+                self.rect.bottom = bloco.rect.top
+                self.pos.y = self.rect.y
+                self.vel.y = 0
+                self.no_chao = True
+                return
 
     def _segura(self, bloco, base_antes):
         """Bloco comum sempre segura. Unilateral só segura quem vinha caindo de cima dele."""
