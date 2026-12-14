@@ -19,7 +19,7 @@ TROCAS = {
     "Ready to start ! Please click/touch page": "Clique para jogar",
     'f"installing {pkg}"': '"Carregando..."',
     "#7f7f7f": "#a6b1ee",
-    "</head>": '<link rel="stylesheet" href="carregamento.css"></head>',
+    "</head>": '<link rel="stylesheet" href="carregamento.css?v=2"></head>',
 }
 
 
