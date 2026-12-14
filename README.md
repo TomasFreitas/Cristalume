@@ -1,10 +1,10 @@
 <div align="center">
 
-# 💎 Cristalume
+# Cristalume
 
 **Um jogo de plataforma 2D fofinho, em pixel art, feito com Python e Pygame.**
 
-[![Jogar agora](https://img.shields.io/badge/▶_JOGAR_AGORA-no_navegador-eb559b?style=for-the-badge)](https://tomasfreitas.github.io/Cristalume/)
+[![Jogar agora](https://img.shields.io/badge/JOGAR_AGORA-no_navegador-eb559b?style=for-the-badge)](https://tomasfreitas.github.io/Cristalume/)
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![pygame-ce](https://img.shields.io/badge/pygame--ce-2.5+-7fbf4f)
