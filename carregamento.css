@@ -45,9 +45,8 @@ body { background: #2a1636 !important; }
 body::before {
     content: "";
     position: fixed;
-    inset: -30px;
+    inset: 0;
     z-index: -1;
-    background: url("fundo.png") center / cover;
-    filter: blur(14px) brightness(.45);
+    background: url("bordas.png") center / cover;  /* desfocado uma vez só, no arquivo */
 }
 canvas.emscripten { outline: none; }
