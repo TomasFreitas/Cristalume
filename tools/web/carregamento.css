@@ -1,0 +1,40 @@
+/* Tela de carregamento da versão web, no visual do jogo */
+@font-face { font-family: "Pixelify"; src: url("PixelifySans.ttf"); }
+html, body { overflow: hidden; }
+body { background: #a6b1ee; }
+#transfer { display: none; }
+#infobox {
+    inset: 0;
+    display: flex !important;   /* o pygbag força display:block */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3vh;
+    padding: 0;
+    background: #a6b1ee url("fundo.png") center bottom / cover no-repeat;
+    image-rendering: pixelated;
+    font: 700 clamp(18px, 3vw, 30px) "Pixelify", monospace;
+    color: #fff;
+    text-align: center;
+    text-shadow: 2px 2px 0 #96326e;
+    cursor: pointer;
+}
+#infobox::before {
+    content: "CRISTALUME";
+    order: -1;
+    font-size: clamp(44px, 10vw, 110px);
+    letter-spacing: .04em;
+    color: #ff9ac8;
+    text-shadow: 0 .08em 0 #96326e, -3px 0 0 #6e2460, 3px 0 0 #6e2460, 0 -3px 0 #6e2460;
+}
+/* Twiggy correndo: 6 quadros de 32 px ampliados 4x */
+#infobox::after {
+    content: "";
+    width: 128px;
+    height: 128px;
+    background: url("Running.png") 0 0 / 768px 128px;
+    image-rendering: pixelated;
+    animation: correr .6s steps(6) infinite;
+}
+@keyframes correr { to { background-position-x: -768px; } }
+#infobox[style*="display: none"] { display: none !important; }

@@ -13,6 +13,31 @@ RAIZ = Path(__file__).resolve().parent.parent
 TEMP = RAIZ / "build" / "cristalume"
 SAIDA = RAIZ / "build" / "web"
 
+# textos e cor do modelo do pygbag -> português e tema do jogo
+TROCAS = {
+    "Loading, please wait ...": "Carregando...",
+    "Ready to start ! Please click/touch page": "Clique para jogar",
+    'f"installing {pkg}"': '"Carregando..."',
+    "#7f7f7f": "#a6b1ee",
+    "</head>": '<link rel="stylesheet" href="carregamento.css"></head>',
+}
+
+
+def personalizar_carregamento():
+    pagina = SAIDA / "index.html"
+    html = pagina.read_text(encoding="utf-8")
+    for antes, depois in TROCAS.items():
+        assert antes in html, f"o modelo do pygbag mudou: {antes!r}"
+        html = html.replace(antes, depois)
+    pagina.write_text(html, encoding="utf-8")
+    for arquivo in (
+        RAIZ / "tools" / "web" / "carregamento.css",
+        RAIZ / "tools" / "web" / "fundo.png",
+        RAIZ / "assets" / "fonte" / "PixelifySans.ttf",
+        RAIZ / "assets" / "twiggy" / "Running.png",
+    ):
+        shutil.copy(arquivo, SAIDA)
+
 
 def main():
     shutil.rmtree(RAIZ / "build", ignore_errors=True)
@@ -25,9 +50,7 @@ def main():
         wav.unlink()
     subprocess.run([sys.executable, "-m", "pygbag", "--build", "--title", "Cristalume", str(TEMP)], check=True)
     shutil.copytree(TEMP / "build" / "web", SAIDA)
-    pagina = SAIDA / "index.html"  # sem isto o canvas gera barras de rolagem
-    html = pagina.read_text(encoding="utf-8")
-    pagina.write_text(html.replace("</head>", "<style>html,body{overflow:hidden}</style></head>", 1), encoding="utf-8")
+    personalizar_carregamento()
     (SAIDA / ".nojekyll").touch()
 
 
