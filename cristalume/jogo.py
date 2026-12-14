@@ -57,7 +57,7 @@ class Jogo:
             self.cena.desenhar(self.tela)
             if self.mostrar_fps:
                 texto = f"{self.relogio.get_fps():.0f} FPS"
-                self.tela.blit(self.assets.fontes["media"].render(texto, False, COR_TEXTO, (0, 0, 0)), (8, ALTURA - 34))
+                self.tela.blit(self.assets.fontes["media"].render(texto, False, COR_TEXTO), (8, ALTURA - 34))
             pygame.display.flip()
             await asyncio.sleep(0)  # devolve o controle ao navegador na versão web
         pygame.quit()
