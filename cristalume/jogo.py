@@ -1,5 +1,6 @@
 """Classe principal: janela, loop de jogo e troca de cenas."""
 import asyncio
+import sys
 
 import pygame
 
@@ -12,6 +13,7 @@ from .scenes.menu import CenaMenu
 from .settings import *
 
 DT_MAXIMO = 0.05  # evita "teletransporte" se o jogo travar por um instante
+WEB = sys.platform == "emscripten"
 
 
 class Jogo:
@@ -27,6 +29,10 @@ class Jogo:
         self.relogio = pygame.time.Clock()
         self.assets = Assets()
         self.musica = Musica()
+        self.mostrar_fps = False
+        if WEB:  # ?fps no endereço mostra o medidor de quadros por segundo
+            import platform
+            self.mostrar_fps = "fps" in str(platform.window.location.search)
 
         self.cenas = {"menu": CenaMenu, "fase": CenaFase, "fim": CenaFim, "final": CenaFinal}
         self.cena = None
@@ -38,7 +44,8 @@ class Jogo:
 
     async def executar(self):
         while self.rodando:
-            dt = min(self.relogio.tick(FPS) / 1000, DT_MAXIMO)
+            # no navegador quem dita o ritmo é o asyncio.sleep(0); limitar aqui travaria a página
+            dt = min(self.relogio.tick(0 if WEB else FPS) / 1000, DT_MAXIMO)
             for evento in pygame.event.get():
                 if evento.type == pygame.QUIT:
                     self.rodando = False
@@ -48,6 +55,9 @@ class Jogo:
                     self.cena.tratar_evento(evento)
             self.cena.atualizar(dt)
             self.cena.desenhar(self.tela)
+            if self.mostrar_fps:
+                texto = f"{self.relogio.get_fps():.0f} FPS"
+                self.tela.blit(self.assets.fontes["media"].render(texto, False, COR_TEXTO, (0, 0, 0)), (8, ALTURA - 34))
             pygame.display.flip()
             await asyncio.sleep(0)  # devolve o controle ao navegador na versão web
         pygame.quit()
