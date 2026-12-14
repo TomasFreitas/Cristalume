@@ -12,12 +12,18 @@ Cada faixa é pré-renderizada uma vez numa Surface que repete sem emenda.
 """
 import math
 import random
+import sys
 
 import pygame
 
 from .settings import *
 
 PERIODO = LARGURA * 2  # largura da faixa pré-renderizada (repete sem emenda)
+
+# No navegador, misturar várias camadas transparentes de tela cheia a cada quadro é caro demais:
+# lá o céu é montado uma vez só (nuvens paradas) e as colinas continuam com parallax.
+WEB = sys.platform == "emscripten"
+CHAVE = (255, 0, 255)  # cor tratada como transparente nas faixas da versão web
 
 # (parallax, y da crista, amplitude, cor, cor da borda, árvores, opacidade das árvores)
 CAMADAS_COLINAS = [
@@ -33,6 +39,29 @@ class Fundo:
         rng = random.Random(21)
         self.colinas = [(fator, self._criar_faixa(rng, y, amp, cor, borda, arvores, opacidade))
                         for fator, y, amp, cor, borda, arvores, opacidade in CAMADAS_COLINAS]
+        if WEB:
+            self.ceu_parado = pygame.Surface((LARGURA, ALTURA)).convert()
+            for imagem, _, _ in assets.ceu:
+                self.ceu_parado.blit(imagem, (0, 0))
+            self.colinas = [(fator, self._otimizar_faixa(faixa)) for fator, faixa in self.colinas]
+
+    @staticmethod
+    def _otimizar_faixa(faixa):
+        """Corta o vazio acima das colinas e troca o alfa por cor-chave (blit muito mais barato).
+
+        As árvores, que eram translúcidas, são misturadas antes com a cor média do céu.
+        """
+        topo = faixa.get_bounding_rect().top
+        recorte = faixa.subsurface((0, topo, PERIODO, ALTURA - topo))
+        base = pygame.Surface(recorte.get_size())
+        base.fill((187, 180, 236))
+        base.blit(recorte, (0, 0))
+        vazio = pygame.mask.from_surface(recorte, 0)
+        vazio.invert()
+        vazio.to_surface(base, setcolor=CHAVE, unsetcolor=None)
+        base = base.convert()
+        base.set_colorkey(CHAVE, pygame.RLEACCEL)
+        return base
 
     def _criar_faixa(self, rng, y_crista, amplitude, cor, cor_borda, quantidade_arvores, opacidade):
         faixa = pygame.Surface((PERIODO, ALTURA), pygame.SRCALPHA)
@@ -58,11 +87,15 @@ class Fundo:
         return faixa
 
     def desenhar(self, tela, camera_x, tempo):
-        self._desenhar_ceu(tela, camera_x, tempo)
+        if WEB:
+            tela.blit(self.ceu_parado, (0, 0))
+        else:
+            self._desenhar_ceu(tela, camera_x, tempo)
         for fator, faixa in self.colinas:
             deslocamento = int(camera_x * fator + tempo * 3 * fator) % PERIODO
-            tela.blit(faixa, (-deslocamento, 0))
-            tela.blit(faixa, (PERIODO - deslocamento, 0))
+            y = ALTURA - faixa.get_height()  # na web a faixa vem cortada em cima
+            tela.blit(faixa, (-deslocamento, y))
+            tela.blit(faixa, (PERIODO - deslocamento, y))
 
     def _desenhar_ceu(self, tela, camera_x, tempo):
         """Cada camada de nuvem desliza devagar (câmera + deriva) e repete nas laterais."""
